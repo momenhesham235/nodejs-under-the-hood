@@ -1,14 +1,9 @@
-import type { Request, Response, NextFunction } from "express";
-import { runBlockingTask } from "../services/bad-blocking.service.js";
-import { generateReportInWorker } from "../services/good-worker.service.js";
+import type { NextFunction, Request, Response } from "express";
+import { runBlockingReport } from "../services/bad-blocking.service.js";
+import { runWorkerReport } from "../services/good-worker.service.js";
 
-/**
- *
- * @param _req
- * @param res
- */
 export function getBlockingReport(_req: Request, res: Response): void {
-  const result = runBlockingTask();
+  const result = runBlockingReport();
 
   res.status(200).json({
     lesson: "01-event-loop-blocking",
@@ -18,19 +13,13 @@ export function getBlockingReport(_req: Request, res: Response): void {
   });
 }
 
-/**
- *
- * @param _req
- * @param res
- * @param next
- */
-export async function goodBlockingController(
+export async function getWorkerReport(
   _req: Request,
   res: Response,
   next: NextFunction,
 ): Promise<void> {
   try {
-    const result = await generateReportInWorker(5000);
+    const result = await runWorkerReport(5000);
 
     res.json({
       lesson: "01-event-loop-blocking",

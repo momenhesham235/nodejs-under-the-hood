@@ -1,6 +1,6 @@
 import { performance } from "node:perf_hooks";
 
-export function runBlockingTask(durationMs = 5_000): {
+export function runBlockingReport(durationMs = 5_000): {
   durationMs: number;
   iterations: number;
 } {

@@ -6,7 +6,7 @@ interface ReportResult {
   durationMs: number;
 }
 
-export function generateReportInWorker(
+export function runWorkerReport(
   durationMs: number,
 ): Promise<ReportResult> {
   return new Promise((resolve, reject) => {
